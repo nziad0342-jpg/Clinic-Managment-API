@@ -34,7 +34,7 @@ namespace Clinic_Managment.Repositories.Classes
             return await _set.AsNoTracking().ToListAsync(ct);
         }
 
-        public async Task<TEntity?> GetBuIdAsync(int id, CancellationToken ct = default)
+        public async Task<TEntity?> GetByIdAsync(int id, CancellationToken ct = default)
         {
             return await _set.FindAsync([id], ct);
         }
