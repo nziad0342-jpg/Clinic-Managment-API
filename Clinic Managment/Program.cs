@@ -26,6 +26,8 @@ namespace Clinic_Managment
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
+            builder.Services.AddScoped<IDoctorService, DoctorService>();
             builder.Services.AddScoped<IClinicService, ClinicService>();
             builder.Services.AddAutoMapper(config =>
             {

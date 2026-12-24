@@ -20,6 +20,14 @@ namespace Clinic_Managment.DataSeeding
             if (dbContext.ChangeTracker.HasChanges())
                 await dbContext.SaveChangesAsync(ct);
 
+            if (!await dbContext.Doctors.AnyAsync(ct))
+            {
+                var doctors = LoadFromJson<Doctor>(filesPath, "doctors.json");
+                dbContext.Doctors.AddRange(doctors);
+                await dbContext.SaveChangesAsync(ct);
+                logger.LogInformation($"Seeded {doctors.Count} doctors");
+            }
+
         }
         private static List<T> LoadFromJson<T>(string folderPath, string fileName)
         {

@@ -14,5 +14,6 @@ namespace Clinic_Managment.Contexts
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
        public DbSet<Clinic> Clinics {  get; set; }
+       public DbSet<Doctor> Doctors { get; set; }
     }
 }

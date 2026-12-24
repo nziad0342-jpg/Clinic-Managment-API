@@ -41,7 +41,7 @@ namespace Clinic_Managment.Controllers
             return CreatedAtAction(nameof(GetById), new { id = clinic.Id }, clinic);
         }
         [HttpPut("{id:int}")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult> Update(int id, UpdateClinicDto clinicDto, CancellationToken ct)
@@ -50,7 +50,7 @@ namespace Clinic_Managment.Controllers
             return result ? NoContent() : NotFound(); 
         }
         [HttpPatch("{id:int}")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
 
